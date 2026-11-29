@@ -283,9 +283,9 @@ export default function Home() {
     fetchUser();
   }, []);
 
-  const initiateSession = function () {
+  /*const initiateSession = function () {
     setStep("session");
-  };
+  };*/
 
   const stopRecording = () => {
     if (
