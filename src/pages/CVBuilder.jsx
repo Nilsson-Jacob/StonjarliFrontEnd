@@ -15,6 +15,13 @@ export default function Home() {
   const [text, setText] = useState("");
   const [step, setStep] = useState("home");
 
+  const [sessionId, setSessionId] = useState(null);
+  const [currentQuestion, setCurrentQuestion] = useState("");
+  const [interviewLoading, setInterviewLoading] = useState(false);
+  const [interviewError, setInterviewError] = useState("");
+
+  console.log("sess:" + sessionId + currentQuestion);
+
   const [inputStatus, setInputStatus] = useState("waiting");
   const [recording, setRecording] = useState(false);
 
@@ -30,6 +37,52 @@ export default function Home() {
   const hasStartedSpeakingRef = useRef(false);
 
   console.log("text : " + text + step + recording);
+
+  const startInterview = async () => {
+    try {
+      setInterviewLoading(true);
+      setInterviewError("");
+
+      // Kontrollera att användaren är inloggad
+      const {
+        data: { session },
+        error: authError,
+      } = await supabase.auth.getSession();
+
+      if (authError) throw authError;
+
+      if (!session?.access_token) {
+        throw new Error("Du måste vara inloggad för att starta intervjun.");
+      }
+
+      // Starta intervjun i Edge Function
+      const { data, error } = await supabase.functions.invoke("hyper-action", {
+        body: {
+          action: "start",
+        },
+      });
+
+      if (error) throw error;
+
+      if (!data?.sessionId || !data?.question) {
+        throw new Error("Kunde inte starta intervjun.");
+      }
+
+      // Spara intervjusessionen
+      setSessionId(data.sessionId);
+
+      // Visa första frågan
+      setCurrentQuestion(data.question);
+
+      // Öppna intervjuskärmen
+      setStep("session");
+    } catch (error) {
+      console.error("Start interview error:", error);
+      setInterviewError(error.message || "Något gick fel.");
+    } finally {
+      setInterviewLoading(false);
+    }
+  };
 
   const detectSpeech = useCallback(() => {
     const analyser = analyserRef.current;
@@ -290,9 +343,27 @@ export default function Home() {
             ease: [0.22, 1, 0.36, 1],
           }}
         >
-          {step === "home" && (
+          {/*step === "home" && (
             <div style={styles.cardStyle} onClick={initiateSession}>
               <h5 style={{ fontSize: "1.2rem" }}>Klicka för att skapa CV</h5>
+            </div>
+          )*/}
+          {step === "home" && (
+            <div
+              style={styles.cardStyle}
+              onClick={!interviewLoading ? startInterview : undefined}
+            >
+              <h5 style={{ fontSize: "1.2rem" }}>
+                {interviewLoading
+                  ? "Startar intervju..."
+                  : "Klicka för att skapa CV"}
+              </h5>
+
+              {interviewError && (
+                <p style={{ color: "#ff6b6b", fontSize: 14 }}>
+                  {interviewError}
+                </p>
+              )}
             </div>
           )}
 
@@ -400,16 +471,5 @@ const styles = {
     width: 9,
     height: 9,
     borderRadius: "50%",
-  },
-  submitbutton: {
-    marginTop: 20,
-    width: "100%",
-    padding: 14,
-    borderRadius: 12,
-    border: "none",
-    background: "#ddb52f",
-    color: "#111",
-    fontWeight: "bold",
-    cursor: "pointer",
   },
 };
