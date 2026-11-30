@@ -420,19 +420,6 @@ export default function Home() {
                 }}
               />{" "}TEST*/}
               <Typewriter
-                options={{
-                  delay: 45,
-                  cursor: "|",
-                  loop: false,
-                }}
-                onInit={(typewriter) => {
-                  typewriter
-                    .typeString("Hej, prata vilket språk du vill")
-                    .pauseFor(500)
-                    .start();
-                }}
-              />
-              <Typewriter
                 key={currentQuestion}
                 options={{
                   delay: 45,
