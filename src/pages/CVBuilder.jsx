@@ -56,11 +56,14 @@ export default function Home() {
       }
 
       // Starta intervjun i Edge Function
-      const { data, error } = await supabase.functions.invoke("hyper-action", {
-        body: {
-          action: "start",
-        },
-      });
+      const { data, error } = await supabase.functions.invoke(
+        /*"hyper-action"*/ InterviewSteps,
+        {
+          body: {
+            action: "start",
+          },
+        }
+      );
 
       if (error) throw error;
 
@@ -200,7 +203,8 @@ export default function Home() {
           formData.append("audio", audioBlob, "training.webm");
 
           const res = await fetch(
-            "https://ujecnfyfsuyjmzrjilba.supabase.co/functions/v1/hyper-action",
+            /*"https://ujecnfyfsuyjmzrjilba.supabase.co/functions/v1/hyper-action"*/
+            "https://ujecnfyfsuyjmzrjilba.supabase.co/functions/v1/InterviewSteps",
             {
               method: "POST",
               headers: {
