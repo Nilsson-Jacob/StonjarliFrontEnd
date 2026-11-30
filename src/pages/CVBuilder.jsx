@@ -36,7 +36,7 @@ export default function Home() {
   const silenceTimerRef = useRef(null);
   const hasStartedSpeakingRef = useRef(false);
 
-  console.log("text : " + text + step + recording);
+  console.log("text for lslins : " + text + step + recording + cvQuestions[0]);
 
   const startInterview = async () => {
     try {
