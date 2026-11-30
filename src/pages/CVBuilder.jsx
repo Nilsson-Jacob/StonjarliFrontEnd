@@ -370,7 +370,8 @@ export default function Home() {
           {step === "session" && (
             <div style={styles.sessionCardStyle}>
               <h5 style={{ fontSize: "1.2rem" }}>Pågående Session</h5>
-              <Typewriter
+
+              {/*<Typewriter
                 options={{
                   delay: 45,
                   cursor: "|",
@@ -383,7 +384,22 @@ export default function Home() {
                     .typeString(cvQuestions[0])
                     .start();
                 }}
-              />{" "}
+              />{" "}*/}
+              <Typewriter
+                key={currentQuestion}
+                options={{
+                  delay: 45,
+                  cursor: "|",
+                  loop: false,
+                }}
+                onInit={(typewriter) => {
+                  typewriter
+                    .typeString("Välkommen, prata vilket språk du vill")
+                    .pauseFor(500)
+                    .typeString("<br/><br/>" + currentQuestion)
+                    .start();
+                }}
+              />
               <div style={styles.inputStatus}>
                 <span
                   style={{
