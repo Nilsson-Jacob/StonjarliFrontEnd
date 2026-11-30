@@ -198,8 +198,17 @@ export default function Home() {
             throw new Error("User not logged in");
           }
 
+          /*
+          const formData = new FormData();
+          formData.append("audio", audioBlob, "training.webm");*/
+
+          if (!sessionId) {
+            throw new Error("Ingen aktiv intervjusession hittades.");
+          }
           const formData = new FormData();
 
+          formData.append("action", "answer");
+          formData.append("sessionId", sessionId);
           formData.append("audio", audioBlob, "training.webm");
 
           const res = await fetch(
@@ -218,11 +227,23 @@ export default function Home() {
             throw new Error("Transcription request failed");
           }
 
+          /*
+          const data = await res.json();
+          console.log("Transcription:", data);
+          setInputStatus("thinking");*/
           const data = await res.json();
 
-          console.log("Transcription:", data);
+          console.log("AI interview response:", data);
 
-          setInputStatus("thinking");
+          if (data.status === "follow_up" || data.status === "next_question") {
+            setCurrentQuestion(data.question);
+            setInputStatus("waiting");
+          } else if (data.status === "completed") {
+            setCurrentQuestion("Tack! Intervjun är klar.");
+            setInputStatus("waiting");
+          } else {
+            throw new Error("Oväntat svar från intervjun.");
+          }
         } catch (err) {
           console.error("Transcription error:", err);
           setInputStatus("waiting");
