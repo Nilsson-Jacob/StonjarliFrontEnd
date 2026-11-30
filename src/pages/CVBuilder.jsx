@@ -176,6 +176,8 @@ export default function Home() {
       mediaRecorder.onstop = async () => {
         setInputStatus("processing");
 
+        let shouldRestart = true;
+
         try {
           const audioBlob = new Blob(audioChunksRef.current, {
             type: mediaRecorder.mimeType,
@@ -239,6 +241,7 @@ export default function Home() {
             setCurrentQuestion(data.question);
             setInputStatus("waiting");
           } else if (data.status === "completed") {
+            shouldRestart = false;
             setCurrentQuestion("Tack! Intervjun är klar.");
             setInputStatus("waiting");
           } else {
@@ -249,6 +252,12 @@ export default function Home() {
           setInputStatus("waiting");
         } finally {
           cleanupRecording();
+
+          if (shouldRestart) {
+            setTimeout(() => {
+              startRecording();
+            }, 500);
+          }
         }
       };
 
@@ -411,7 +420,6 @@ export default function Home() {
                 }}
               />{" "}TEST*/}
               <Typewriter
-                key={currentQuestion}
                 options={{
                   delay: 45,
                   cursor: "|",
@@ -419,10 +427,20 @@ export default function Home() {
                 }}
                 onInit={(typewriter) => {
                   typewriter
-                    .typeString("Välkommen, prata vilket språk du vill")
+                    .typeString("Hej, prata vilket språk du vill")
                     .pauseFor(500)
-                    .typeString("<br/><br/>" + currentQuestion)
                     .start();
+                }}
+              />
+              <Typewriter
+                key={currentQuestion}
+                options={{
+                  delay: 45,
+                  cursor: "|",
+                  loop: false,
+                }}
+                onInit={(typewriter) => {
+                  typewriter.typeString("<br/><br/>" + currentQuestion).start();
                 }}
               />
               <div style={styles.inputStatus}>
