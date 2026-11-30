@@ -57,7 +57,7 @@ export default function Home() {
 
       // Starta intervjun i Edge Function
       const { data, error } = await supabase.functions.invoke(
-        /*"hyper-action"*/ InterviewSteps,
+        /*"hyper-action"*/ "InterviewSteps",
         {
           body: {
             action: "start",
