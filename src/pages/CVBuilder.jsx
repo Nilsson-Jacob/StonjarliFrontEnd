@@ -262,7 +262,7 @@ export default function Home() {
     } catch (err) {
       console.error("Recording error:", err);
     }
-  }, [detectSpeech]);
+  }, [detectSpeech, sessionId]);
 
   useEffect(() => {
     if (step === "session") {
