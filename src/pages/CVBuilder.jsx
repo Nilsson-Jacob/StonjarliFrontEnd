@@ -384,7 +384,7 @@ export default function Home() {
                     .typeString(cvQuestions[0])
                     .start();
                 }}
-              />{" "}*/}
+              />{" "}TEST*/}
               <Typewriter
                 key={currentQuestion}
                 options={{
