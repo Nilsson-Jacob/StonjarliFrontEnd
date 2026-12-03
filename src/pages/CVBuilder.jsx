@@ -322,7 +322,7 @@ export default function Home() {
     } catch (err) {
       console.error("Recording error:", err);
     }
-  }, [detectSpeech, sessionId]);
+  }, [detectSpeech, sessionId, handleGenerateCV]);
 
   useEffect(() => {
     if (step === "session") {
