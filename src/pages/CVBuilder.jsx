@@ -2,7 +2,7 @@ import { supabase } from "../components/CVsupabaseClient";
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Typewriter from "typewriter-effect";
-import { downloadCV } from "./CVPdf";
+import { downloadCV } from "../components/CvPDF";
 
 const cvQuestions = ["<br></br>Berätta om din ubildning"];
 
