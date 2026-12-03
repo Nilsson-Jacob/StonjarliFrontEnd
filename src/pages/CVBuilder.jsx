@@ -21,8 +21,9 @@ export default function Home() {
   const [currentQuestion, setCurrentQuestion] = useState("");
   const [interviewLoading, setInterviewLoading] = useState(false);
   const [interviewError, setInterviewError] = useState("");
+  const [cvLoading, setCvLoading] = useState(false);
 
-  console.log("sess:" + sessionId + currentQuestion);
+  console.log("sess:" + sessionId + currentQuestion + cvLoading);
 
   const [inputStatus, setInputStatus] = useState("waiting");
   const [recording, setRecording] = useState(false);
