@@ -2,6 +2,8 @@ import { supabase } from "../components/CVsupabaseClient";
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Typewriter from "typewriter-effect";
+import { downloadCV } from "./CVPdf";
+
 const cvQuestions = ["<br></br>Berätta om din ubildning"];
 
 const statusText = {
@@ -36,7 +38,28 @@ export default function Home() {
   const silenceTimerRef = useRef(null);
   const hasStartedSpeakingRef = useRef(false);
 
+  const [generatedCV, setGeneratedCV] = useState(null);
+  const [cvError, setCvError] = useState("");
+
   console.log("text for lslins : " + text + step + recording + cvQuestions[0]);
+
+  const handleDownloadSwedish = async () => {
+    try {
+      await downloadCV(generatedCV.swedish, "swedish");
+    } catch (error) {
+      console.error(error);
+      setCvError("Kunde inte skapa svenskt CV.");
+    }
+  };
+
+  const handleDownloadEnglish = async () => {
+    try {
+      await downloadCV(generatedCV.english, "english");
+    } catch (error) {
+      console.error(error);
+      setCvError("Could not generate English CV.");
+    }
+  };
 
   const startInterview = async () => {
     try {
@@ -84,6 +107,32 @@ export default function Home() {
       setInterviewError(error.message || "Något gick fel.");
     } finally {
       setInterviewLoading(false);
+    }
+  };
+
+  const handleGenerateCV = async () => {
+    try {
+      setCvLoading(true);
+      setCvError("");
+
+      const { data, error } = await supabase.functions.invoke("generate-cv", {
+        body: {
+          sessionId: sessionId,
+        },
+      });
+
+      if (error) throw error;
+
+      if (!data || !data.cv) {
+        throw new Error("No CV was returned.");
+      }
+
+      setGeneratedCV(data.cv);
+    } catch (error) {
+      console.error("CV generation error:", error);
+      setCvError("Kunde inte skapa ditt CV. Försök igen.");
+    } finally {
+      setCvLoading(false);
     }
   };
 
@@ -243,6 +292,7 @@ export default function Home() {
           } else if (data.status === "completed") {
             shouldRestart = false;
             setCurrentQuestion("Tack! Intervjun är klar.");
+            await handleGenerateCV();
             setInputStatus("waiting");
           } else {
             throw new Error("Oväntat svar från intervjun.");
@@ -451,6 +501,15 @@ export default function Home() {
           )}
         </motion.div>
       </AnimatePresence>
+      {generatedCV && (
+        <div>
+          <button onClick={handleDownloadSwedish}>Ladda ner svenskt CV</button>
+
+          <button onClick={handleDownloadEnglish}>Download English CV</button>
+
+          {cvError && <p>{cvError}</p>}
+        </div>
+      )}
     </div>
   );
 }
