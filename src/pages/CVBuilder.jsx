@@ -111,7 +111,7 @@ export default function Home() {
     }
   };
 
-  const handleGenerateCV = async () => {
+  const handleGenerateCV = useCallback(async () => {
     try {
       setCvLoading(true);
       setCvError("");
@@ -135,7 +135,7 @@ export default function Home() {
     } finally {
       setCvLoading(false);
     }
-  };
+  }, [sessionId]);
 
   const detectSpeech = useCallback(() => {
     const analyser = analyserRef.current;
