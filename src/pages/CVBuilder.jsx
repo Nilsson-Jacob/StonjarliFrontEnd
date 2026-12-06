@@ -456,20 +456,6 @@ export default function Home() {
             <div style={styles.sessionCardStyle}>
               <h5 style={{ fontSize: "1.2rem" }}>Pågående Session</h5>
 
-              {/*<Typewriter
-                options={{
-                  delay: 45,
-                  cursor: "|",
-                  loop: false,
-                }}
-                onInit={(typewriter) => {
-                  typewriter
-                    .typeString("Välkommen, prata vilket språk du vill<br></br")
-                    .pauseFor(500)
-                    .typeString(cvQuestions[0])
-                    .start();
-                }}
-              />{" "}TEST*/}
               <Typewriter
                 key={currentQuestion}
                 options={{
@@ -498,19 +484,23 @@ export default function Home() {
 
                 {statusText[inputStatus]}
               </div>
+              {generatedCV && (
+                <div>
+                  <button style={styles.button} onClick={handleDownloadSwedish}>
+                    Ladda ner svenskt CV
+                  </button>
+
+                  <button style={styles.button} onClick={handleDownloadEnglish}>
+                    Download English CV
+                  </button>
+
+                  {cvError && <p>{cvError}</p>}
+                </div>
+              )}
             </div>
           )}
         </motion.div>
       </AnimatePresence>
-      {generatedCV && (
-        <div>
-          <button onClick={handleDownloadSwedish}>Ladda ner svenskt CV</button>
-
-          <button onClick={handleDownloadEnglish}>Download English CV</button>
-
-          {cvError && <p>{cvError}</p>}
-        </div>
-      )}
     </div>
   );
 }
@@ -577,5 +567,15 @@ const styles = {
     width: 9,
     height: 9,
     borderRadius: "50%",
+  },
+  button: {
+    width: "100%",
+    padding: 14,
+    borderRadius: 12,
+    border: "none",
+    background: "#ddb52f",
+    color: "#111",
+    fontWeight: "bold",
+    cursor: "pointer",
   },
 };
