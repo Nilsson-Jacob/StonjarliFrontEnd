@@ -428,11 +428,6 @@ export default function Home() {
             ease: [0.22, 1, 0.36, 1],
           }}
         >
-          {/*step === "home" && (
-            <div style={styles.cardStyle} onClick={initiateSession}>
-              <h5 style={{ fontSize: "1.2rem" }}>Klicka för att skapa CV</h5>
-            </div>
-          )*/}
           {step === "home" && (
             <div
               style={styles.cardStyle}
@@ -459,7 +454,7 @@ export default function Home() {
               <Typewriter
                 key={currentQuestion}
                 options={{
-                  delay: 45,
+                  delay: 15,
                   cursor: "|",
                   loop: false,
                 }}
@@ -485,7 +480,7 @@ export default function Home() {
                 {statusText[inputStatus]}
               </div>
               {generatedCV && (
-                <div>
+                <div style={{ alignContent: "center" }}>
                   <button style={styles.button} onClick={handleDownloadSwedish}>
                     Ladda ner svenskt CV
                   </button>
@@ -569,7 +564,8 @@ const styles = {
     borderRadius: "50%",
   },
   button: {
-    width: "100%",
+    width: "50%",
+    marginTop: "20px",
     padding: 14,
     borderRadius: 12,
     border: "none",
