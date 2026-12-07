@@ -180,7 +180,7 @@ export default function Home() {
 
           silenceTimerRef.current = null;
           stopRecording();
-        }, 5000);
+        }, 4000);
       }
     }
 
