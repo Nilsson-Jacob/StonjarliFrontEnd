@@ -13,6 +13,8 @@ import Analysis from "./pages/Analysis";
 import Checkin from "./pages/Checkin";
 import Auth from "./pages/Auth";
 import ProtectedRoute from "./components/ProtectedRoute";
+import CVProtectedRoute from "./components/CVProtectedRoute";
+
 import Logs from "./pages/Logs";
 import Insights from "./pages/Insights";
 import Tabs from "./components/TabBar";
@@ -70,9 +72,9 @@ function AppLayout() {
         <Route
           path="/cvbuilder"
           element={
-            <ProtectedRoute>
+            <CVProtectedRoute>
               <CVBuilder />
-            </ProtectedRoute>
+            </CVProtectedRoute>
           }
         />
 
