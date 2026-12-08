@@ -292,7 +292,9 @@ export default function Home() {
             setInputStatus("waiting");
           } else if (data.status === "completed") {
             shouldRestart = false;
-            setCurrentQuestion("Tack! Intervjun är klar.");
+            setCurrentQuestion(
+              "Tack! Intervjun är klar, du kommer strax kunna ladda ner CV."
+            );
             await handleGenerateCV();
             setInputStatus("waiting");
           } else {
